@@ -1,0 +1,18 @@
+# Gradle / Android Studio
+.gradle/
+build/
+app/build/
+*.iml
+.idea/
+local.properties
+
+# 构建产物（由 CI/Release 发布）
+dist/
+
+# OS
+.DS_Store
+
+# 本地图标检查素材
+icon_check_*.png
+icon_compare.png
+icon_preview_512.png

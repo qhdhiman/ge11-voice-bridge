@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.ge11.bridge">
+
+    <application
+        android:label="音乐语音桥"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@android:style/Theme.NoTitleBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="音乐语音桥"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!--
+          只监听讯飞语音点歌一条：
+            - com.jsbd.vr.netmusic  讯飞语音点歌（酷我没有的私有协议）
+
+          为什么不是四条：原包酷我已经自己注册并处理了
+            ecarx.intent.action.MUSIC_CTRL      （方向盘）
+            com.jsbd.command                    （开关播）
+            com.jsbd.vr.music.operation.action  （播放模式）
+          桥接若同时接管，方向盘会出现「按一次切两首」。
+
+          酷我唯独没接 com.jsbd.vr.netmusic，因为那是亿咖通给伴听定制的私有协议，
+          所以这一条必须由桥接补上。
+
+          发送方是系统级 App（com.iflytek.platformadapter），不在本进程内，
+          因此 exported 必须为 true。priority 拉高以先于其他潜在接收者拿到。
+        -->
+        <receiver
+            android:name=".BridgeReceiver"
+            android:exported="true">
+            <intent-filter android:priority="1000">
+                <action android:name="com.jsbd.vr.netmusic"/>
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
