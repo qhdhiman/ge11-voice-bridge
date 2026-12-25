@@ -120,6 +120,7 @@ GE11VoiceBridge/
 | v2.1 | 接入路路音乐 v1.1 AIDL；新增默认语音接收播放器切换；5 标签界面 | [v2.1 Release](https://github.com/qhdhiman/ge11-voice-bridge/releases/tag/v2.1) |
 
 > 仓库 Git 历史从 v2.1 源码开始；`v1`/`v2` Release 附件为对应历史 APK 构建产物。
+> GitHub Release 附件统一使用 ASCII 文件名 `ge11-voice-bridge-v<version>.apk`（例如 `ge11-voice-bridge-v2.1.apk`）。
 
 ## 已知限制
 

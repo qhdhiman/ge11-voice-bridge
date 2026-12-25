@@ -37,6 +37,12 @@ jobs:
           echo "Publishing ${TAG} with assets:"
           printf '  %s\n' "${FILES[@]}"
           if gh release view "$TAG" >/dev/null 2>&1; then
+            # 先清掉旧资产，避免文件名变更后残留
+            while IFS= read -r old; do
+              [ -n "$old" ] || continue
+              echo "removing old asset: $old"
+              gh release delete-asset "$TAG" "$old" -y || true
+            done < <(gh release view "$TAG" --json assets --jq '.assets[].name')
             gh release edit "$TAG" --title "音乐语音桥 ${TAG}" --notes-file "$NOTES"
             gh release upload "$TAG" "${FILES[@]}" --clobber
           else
